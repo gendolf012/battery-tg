@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 
 app = FastAPI()
 
@@ -7,6 +7,8 @@ def root():
     return {"status": "ok"}
 
 @app.post("/battery")
-def battery(level: int):
+async def battery(request: Request):
+    data = await request.json()
+    level = data.get("level")
     print(f"Battery: {level}%")
     return {"received": level}
